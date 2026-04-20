@@ -8,13 +8,13 @@ class Prestamo extends Model
 {
     protected $fillable = ['libro_id', 'user_id', 'fecha_prestamo', 'estado'];  
 
-    // Relación: Un préstamo pertenece a un Libro
+    // Un préstamo pertenece a un Libro
     public function libro()
     {
         return $this->belongsTo(Libro::class);
     }
 
-    // Relación: Un préstamo pertenece a un Usuario
+    // Un préstamo pertenece a un Usuario
     public function user()
     {
         return $this->belongsTo(User::class);

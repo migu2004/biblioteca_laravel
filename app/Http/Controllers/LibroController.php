@@ -37,7 +37,7 @@ class LibroController extends Controller
      */
     Public function store(Request $request)
     {
-    // Validamos los datos que vienen del formulario bonito
+    // Validamos los datos que vienen del formulario 
         $data = $request->validate([
             'titulo'   => 'required|string|max:255',
             'autor'    => 'required|string|max:255',
@@ -48,7 +48,7 @@ class LibroController extends Controller
         // Creamos el libro en la base de datos
         Libro::create($data);
 
-        // Redirigimos al inventario con un mensaje de éxito
+        // Redirigimos al inventario 
         return redirect()->route('libros.index')->with('success', 'Libro guardado correctamente.');
     }
 
@@ -65,7 +65,7 @@ class LibroController extends Controller
      */
     public function edit(Libro $libro)
     {
-        // Laravel hace la búsqueda automática si usas (Libro $libro)
+        // Laravel hace la búsqueda automática 
         return view('libros.edit', compact('libro'));
     }
 
@@ -77,7 +77,7 @@ class LibroController extends Controller
         $data = $request->validate([
             'titulo'   => 'required|string|max:255',
             'autor'    => 'required|string|max:255',
-            'isbn'     => 'required|string|unique:libros,isbn,' . $libro->id, // Ignora el ISBN actual del propio libro
+            'isbn'     => 'required|string|unique:libros,isbn,' . $libro->id, 
             'cantidad' => 'required|integer|min:0',
         ]);
 

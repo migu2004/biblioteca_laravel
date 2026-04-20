@@ -46,7 +46,7 @@
             <thead>
                 <tr>
                     <th class="text-start">Título</th>
-                    <th>Stock Total/th>
+                    <th>Stock Total</th>
                     <th>Prestados</th>
                     <th>Disponibles</th>
                     <th>Acciones</th>

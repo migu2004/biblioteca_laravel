@@ -23,20 +23,20 @@ class PrestamoController extends Controller
             'user_id' => 'required',
         ]);
 
-        // 1. Buscamos el libro para saber de cuánto es su stock total
+        // buscamos el libro para saber cuanto hay en su stock total
         $libro = Libro::findOrFail($request->libro_id);
 
-        // 2. Contamos cuántos de esos libros están prestados AHORA MISMO
+        // Contamos cuántos de esos libros están prestados
         $prestamosActivos = Prestamo::where('libro_id', $request->libro_id)
                         ->where('estado', 'prestado')
-                        ->count(); // ¡Cambiamos exists() por count()!
+                        ->count();
 
-        // 3. Verificamos si los préstamos ya alcanzaron el límite del stock total
+        // Verificamos si los préstamos ya alcanzaron el límite del stock total
         if ($prestamosActivos >= $libro->cantidad) {
             return back()->withErrors(['error' => '¡Lo sentimos! Ya no quedan copias disponibles de este libro.']);
         }
 
-        // 4. Si la matemática nos da luz verde, creamos el préstamo
+        // Si la matemática nos da luz verde, creamos el préstamo
         Prestamo::create([
             'libro_id' => $request->libro_id,
             'user_id' => $request->user_id,
@@ -50,15 +50,13 @@ class PrestamoController extends Controller
 
     public function devolver($id)
     {
-        // 1. Buscamos el préstamo
+         
         $prestamo = \App\Models\Prestamo::findOrFail($id);
 
-        // 2. Marcamos como devuelto
+        
         $prestamo->update(['estado' => 'devuelto']);
 
-        // 3. ¡Importante! Recuperamos el stock del libro
         $libro = $prestamo->libro;
-        //$libro->increment('cantidad'); // Esto suma +1 automáticamente
 
         return back()->with('success', 'Libro devuelto. El stock se ha actualizado.');
     }

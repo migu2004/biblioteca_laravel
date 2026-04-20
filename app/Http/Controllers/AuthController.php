@@ -9,21 +9,21 @@ class AuthController extends Controller
 {
     public function login(Request $request)
     {
-        // 1. Validamos que el usuario haya escrito algo
+        // Validamos que el usuario haya escrito algo
         $credenciales = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required'],
         ]);
 
-        // 2. Intentamos iniciar sesión
+        // intentamos iniciar sesión
         if (Auth::attempt($credenciales)) {
             $request->session()->regenerate();
 
-            // Si es correcto, lo mandamos al panel principal de la biblioteca
+            // o mandamos al dashboard
             return redirect()->intended('dashboard');
         }
 
-        // 3. Si falla, lo devolvemos al login con un error
+        // Si falla, lo devolvemos al login con un error
         return back()->withErrors([
             'email' => 'Las credenciales no coinciden con nuestros registros.',
         ]);
